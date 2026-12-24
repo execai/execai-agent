@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  The page of execai ui while no project folder is chosen (folder.go): the
+  choice itself is drawn by folder.js, as in the panel. Dark, like the
+  window, until the person has picked a theme.
+-->
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'">
+<title>ExecAI</title>
+<script nonce="{{NONCE}}">
+(function () {
+  var d = document.documentElement;
+  try {
+    var s = localStorage.getItem("execai:ui:skin"), t = localStorage.getItem("execai:ui:theme");
+    if (/^(verstak|beseda|teletype)$/.test(s)) d.className = "sk-" + s;
+    if (t === "light" || t === "system" && matchMedia("(prefers-color-scheme: light)").matches) d.setAttribute("data-theme", "light");
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --bg: #1b1e24; --fg: #e2e5ea; --dim: #aeb5c1; --mute: #929bab; --line: #2b3039; --line2: #3d4350;
+    --hover: #2a2f38; --accent: #82aaff; --accent-bg: #82aaff; --accent-fg: #0c1424; --err: #ff8c7d; --warn-soft: #2a2313; --warn-line: #7a6220; --focus: #82aaff; }
+  :root[data-theme="light"] { color-scheme: light; --bg: #fff; --fg: #1a1e26; --dim: #4a5261; --mute: #5c6575; --line: #dcdfe5; --line2: #c3c8d1;
+    --hover: #e3e6ec; --accent: #1d5bd0; --accent-bg: #1d5bd0; --accent-fg: #fff; --err: #bf3328; --warn-soft: #fff7e0; --warn-line: #d6a535; --focus: #1d5bd0; }
+  :root[data-theme="light"] body { background: #eef0f3; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #15171c; color: var(--fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<script nonce="{{NONCE}}">
+// The open stream is how the panel knows that its window is there; its end
+// closes the window.
+new EventSource("/events");
+</script>
+</body>
+</html>
